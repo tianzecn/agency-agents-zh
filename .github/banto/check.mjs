@@ -7,48 +7,78 @@
 // market, so a broken reference here would hold the market sync back.
 //
 // Usage: node .github/banto/check.mjs [repository root]
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const CATEGORIES = new Set(['business', 'content', 'development', 'finance', 'operations', 'lifestyle']);
 const NOT_ROLES = new Set(['integrations', 'examples', 'scripts', 'node_modules', 'docs', 'strategy', 'evals', 'skills', 'workflows']);
 const TEAM_SLUG = /^[a-z0-9][a-z0-9-]{0,40}$/;
+const ROLE_NAME = /^[a-z0-9][a-z0-9-]{0,56}$/;
 const TEAM_FILE = /^[^/\\\0-\x1f]{1,100}\.(md|txt)$/;
 const TEAM_FIELDS = new Set(['name', 'summary', 'en', 'categories', 'group', 'members', 'files']);
 const LIMITS = { name: 64, summary: 200, group: 40, members: 10, files: 5, fileBytes: 128 * 1024 };
 
-/** The `key: value` lines of a Markdown file's YAML frontmatter, or null without one. */
+/**
+ * The fields of a Markdown file's YAML frontmatter, read the way tianzecn/banto-official-plugins reads them: plain,
+ * quoted and block (`|`, `>`) scalars; `{}` without frontmatter.
+ */
 export function frontmatter(text) {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text);
-  if (!match) return null;
+  const match = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text);
+  if (!match) return {};
   const fields = {};
-  for (const line of match[1].split(/\r?\n/)) {
-    const field = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
-    if (field) fields[field[1]] = field[2].trim().replace(/^(['"])(.*)\1$/, '$2');
+  const lines = match[1].split(/\r?\n/);
+  for (let index = 0; index < lines.length; index += 1) {
+    const field = /^([A-Za-z_][\w-]*):(?:[ \t]+(.*))?$/.exec(lines[index]);
+    if (!field) continue;
+    let value = (field[2] ?? '').trim();
+    if (/^[|>][-+]?$/.test(value)) {
+      const block = [];
+      while (index + 1 < lines.length && (lines[index + 1].trim() === '' || /^[ \t]/.test(lines[index + 1]))) {
+        index += 1;
+        block.push(lines[index].trim());
+      }
+      value = block.filter(Boolean).join(value.startsWith('|') ? '\n' : ' ');
+    } else if (/^"(?:[^"\\]|\\.)*"$/.test(value)) {
+      value = value.slice(1, -1).replace(/\\(.)/g, (_, character) => ({ n: '\n', t: '\t', '"': '"', '\\': '\\' })[character] ?? character);
+    } else if (/^'(?:[^']|'')*'$/.test(value)) {
+      value = value.slice(1, -1).replace(/''/g, "'");
+    }
+    fields[field[1]] = value;
   }
   return fields;
 }
 
-function markdownFiles(root, directory) {
+/** The text after a Markdown file's frontmatter. */
+function bodyOf(text) {
+  const match = /^\uFEFF?---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/.exec(text);
+  return match ? text.slice(match[0].length) : text;
+}
+
+function markdownFiles(root, directory, links) {
   const files = [];
   for (const name of readdirSync(path.join(root, directory)).sort()) {
     if (name.startsWith('.')) continue;
     const relative = `${directory}/${name}`;
-    if (statSync(path.join(root, relative)).isDirectory()) files.push(...markdownFiles(root, relative));
-    else if (name.endsWith('.md')) files.push(relative);
+    const stat = lstatSync(path.join(root, relative));
+    if (stat.isSymbolicLink()) links.push(relative);
+    else if (stat.isDirectory()) files.push(...markdownFiles(root, relative, links));
+    else if (stat.isFile() && name.endsWith('.md')) files.push(relative);
   }
   return files;
 }
 
-/** The role files of `directories`: Markdown files whose frontmatter names the role and describes it. */
-export function roleFiles(root, directories) {
+/**
+ * The role files of `directories`: Markdown files whose frontmatter names the role and describes it. Symbolic links
+ * are never read; their paths are added to `links`.
+ */
+export function roleFiles(root, directories, links = []) {
   return directories
     .filter((directory) => existsSync(path.join(root, directory)))
-    .flatMap((directory) => markdownFiles(root, directory))
+    .flatMap((directory) => markdownFiles(root, directory, links))
     .filter((file) => {
       const fields = frontmatter(readFileSync(path.join(root, file), 'utf8'));
-      return Boolean(fields?.name && fields?.description);
+      return Boolean(fields.name && fields.description);
     });
 }
 
@@ -80,7 +110,9 @@ export function check(root) {
     if (!existsSync(path.join(root, directory))) warnings.push(`catalog.json: directory ${directory} no longer exists`);
     if (!categoriesValid(categories)) errors.push(`catalog.json: ${directory} needs one or two categories of ${[...CATEGORIES].join(', ')}`);
   }
-  const roles = new Set(roleFiles(root, directories));
+  const links = [];
+  const roles = new Set(roleFiles(root, directories, links));
+  for (const link of links) warnings.push(`${link}: a symbolic link, which is never listed`);
   const excluded = new Set(Object.keys(catalog.exclude ?? {}));
   for (const [file, reason] of Object.entries(catalog.exclude ?? {})) {
     if (!isText(reason, 200)) errors.push(`catalog.json: exclude ${file} needs a reason`);
@@ -115,6 +147,17 @@ export function check(root) {
 
   const teamsDirectory = path.join(base, 'teams');
   const teams = existsSync(teamsDirectory) ? readdirSync(teamsDirectory).filter((name) => !name.startsWith('.')).sort() : [];
+  const byName = new Map();
+  for (const file of listed) {
+    const name = path.posix.basename(file, '.md');
+    if (!ROLE_NAME.test(name)) warnings.push(`${file}: the file name must be lowercase letters, digits and dashes, so it is not listed`);
+    if (!bodyOf(readFileSync(path.join(root, file), 'utf8')).trim()) warnings.push(`${file}: the role has no text, so it is not listed`);
+    if (teams.includes(name)) warnings.push(`${file}: teams/${name} already uses this name, so the role is not listed`);
+    byName.set(name, [...(byName.get(name) ?? []), file]);
+  }
+  for (const [name, files] of byName) {
+    if (files.length > 1) warnings.push(`${files.join(', ')}: share the file name ${name}.md, so only one of them is listed`);
+  }
   for (const slug of teams) {
     const where = `teams/${slug}`;
     if (!TEAM_SLUG.test(slug)) errors.push(`${where}: the directory name must be lowercase letters, digits and dashes`);
@@ -146,6 +189,7 @@ export function check(root) {
     for (const name of files) {
       const file = path.join(teamsDirectory, slug, 'files', name);
       if (!existsSync(file)) errors.push(`${where}/files/${name}: listed in team.json but missing`);
+      else if (!lstatSync(file).isFile()) errors.push(`${where}/files/${name}: must be a plain file`);
       else if (statSync(file).size > LIMITS.fileBytes) errors.push(`${where}/files/${name}: larger than ${LIMITS.fileBytes} bytes`);
     }
     const present = existsSync(path.join(teamsDirectory, slug, 'files')) ? readdirSync(path.join(teamsDirectory, slug, 'files')) : [];

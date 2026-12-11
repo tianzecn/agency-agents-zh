@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, test } from 'node:test';
@@ -54,12 +54,14 @@ afterEach(() => {
 });
 
 describe('frontmatter', () => {
-  test('reads the key: value lines and drops quotes', () => {
-    assert.deepEqual(frontmatter('---\nname: "前端"\nemoji: 🧭\n---\nbody'), { name: '前端', emoji: '🧭' });
+  test('reads plain, quoted and block values after a byte order mark', () => {
+    assert.deepEqual(frontmatter('\uFEFF---\nname: "前端"\nemoji: 🧭\ndescription: |\n  第一行\n  第二行\n---\nbody'), {
+      name: '前端', emoji: '🧭', description: '第一行\n第二行',
+    });
   });
 
-  test('is null without frontmatter', () => {
-    assert.equal(frontmatter('# 标题\n'), null);
+  test('is empty without frontmatter', () => {
+    assert.deepEqual(frontmatter('# 标题\n'), {});
   });
 });
 
@@ -123,5 +125,25 @@ describe('check', () => {
   test('fails a listing over the market limits', () => {
     setUp({ listings: { 'marketing/marketing-writer.md': { name: 'W'.repeat(65), summary: 'Writes.' } } });
     assert.ok(check(root).errors.includes('listings.json: marketing/marketing-writer.md needs a name of at most 64 and a summary of at most 200 characters'));
+  });
+
+  test('warns about roles the market sync leaves out', () => {
+    setUp();
+    write('sales/marketing-writer.md', role('另一个写手'));
+    write('marketing/content-team.md', role('冒名团'));
+    write('marketing/Bad Name.md', role('坏名字'));
+    write('marketing/marketing-empty.md', '---\nname: 空\ndescription: 没有正文\n---\n\n');
+    write('outside/secret.md', role('外部'));
+    symlinkSync(path.join(root, 'outside/secret.md'), path.join(root, 'marketing/marketing-linked.md'));
+    write('.github/banto/catalog.json', JSON.stringify({ schemaVersion: 1, directories: { marketing: ['content'], sales: ['business'], engineering: ['development'] }, files: {}, exclude: {} }));
+    const { errors, warnings } = check(root);
+    assert.deepEqual(errors, []);
+    for (const expected of [
+      'marketing/marketing-linked.md: a symbolic link, which is never listed',
+      'marketing/Bad Name.md: the file name must be lowercase letters, digits and dashes, so it is not listed',
+      'marketing/marketing-empty.md: the role has no text, so it is not listed',
+      'marketing/content-team.md: teams/content-team already uses this name, so the role is not listed',
+      'marketing/marketing-writer.md, sales/marketing-writer.md: share the file name marketing-writer.md, so only one of them is listed',
+    ]) assert.ok(warnings.includes(expected), expected);
   });
 });
