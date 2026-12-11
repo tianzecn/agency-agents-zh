@@ -5,7 +5,10 @@
 # sync/upstream: a conflict, a failing check, or an upstream change under
 # .github, where the Banto listing data and the workflows live. While that pull
 # request is open, sync/upstream is left as it is and the pull request only gets
-# a comment when upstream moves on.
+# a comment when upstream moves on. The Actions token may not push upstream
+# changes to .github/workflows, so then the run fails and asks for "Sync fork"
+# on GitHub or a local merge. A new pull request gets the listing data check
+# started on sync/upstream, as pull requests the Actions token opens start none.
 name: Banto upstream sync
 
 on:
@@ -16,6 +19,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: banto-sync-upstream
@@ -86,7 +90,11 @@ jobs:
               gh pr comment "$open" --body "$body"
             fi
           else
-            push --force origin "$proposal:refs/heads/sync/upstream"
+            if ! push --force origin "$proposal:refs/heads/sync/upstream"; then
+              echo "::error::$reason GitHub also refused to push sync/upstream, most likely because upstream changed .github/workflows, which the Actions token may not push. Merge jnMetaCode/agency-agents-zh@$upstream by hand: Sync fork on GitHub, or a local merge."
+              exit 1
+            fi
             gh pr create --base main --head sync/upstream --title "Merge jnMetaCode/agency-agents-zh" --body "$body"
+            gh workflow run banto-check.yml --ref sync/upstream || echo "::warning::Could not start the listing data check on sync/upstream"
           fi
           echo "::warning::$reason A pull request from sync/upstream waits for a hand merge."

@@ -75,6 +75,11 @@ function markdownFiles(root, directory, links) {
 export function roleFiles(root, directories, links = []) {
   return directories
     .filter((directory) => existsSync(path.join(root, directory)))
+    .filter((directory) => {
+      if (lstatSync(path.join(root, directory)).isDirectory()) return true;
+      links.push(directory);
+      return false;
+    })
     .flatMap((directory) => markdownFiles(root, directory, links))
     .filter((file) => {
       const fields = frontmatter(readFileSync(path.join(root, file), 'utf8'));

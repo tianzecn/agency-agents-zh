@@ -135,11 +135,13 @@ describe('check', () => {
     write('marketing/marketing-empty.md', '---\nname: 空\ndescription: 没有正文\n---\n\n');
     write('outside/secret.md', role('外部'));
     symlinkSync(path.join(root, 'outside/secret.md'), path.join(root, 'marketing/marketing-linked.md'));
-    write('.github/banto/catalog.json', JSON.stringify({ schemaVersion: 1, directories: { marketing: ['content'], sales: ['business'], engineering: ['development'] }, files: {}, exclude: {} }));
+    symlinkSync(path.join(root, 'outside'), path.join(root, 'linked'));
+    write('.github/banto/catalog.json', JSON.stringify({ schemaVersion: 1, directories: { marketing: ['content'], sales: ['business'], engineering: ['development'], linked: ['content'] }, files: {}, exclude: {} }));
     const { errors, warnings } = check(root);
     assert.deepEqual(errors, []);
     for (const expected of [
       'marketing/marketing-linked.md: a symbolic link, which is never listed',
+      'linked: a symbolic link, which is never listed',
       'marketing/Bad Name.md: the file name must be lowercase letters, digits and dashes, so it is not listed',
       'marketing/marketing-empty.md: the role has no text, so it is not listed',
       'marketing/content-team.md: teams/content-team already uses this name, so the role is not listed',
