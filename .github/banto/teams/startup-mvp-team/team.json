@@ -1,0 +1,25 @@
+{
+  "name": "创业 MVP 团",
+  "summary": "从拆需求、验证想法、架构设计到上线把关，七位伙伴陪你把一个想法做成可上线的 MVP。",
+  "en": {
+    "name": "Startup MVP Team",
+    "summary": "Seven buddies take an idea to a shipped MVP: sprint planning, user validation, architecture, the build, launch planning and a reality check at each milestone."
+  },
+  "categories": [
+    "development",
+    "business"
+  ],
+  "group": "创业 MVP 团",
+  "members": [
+    "product/product-sprint-prioritizer.md",
+    "design/design-ux-researcher.md",
+    "engineering/engineering-backend-architect.md",
+    "engineering/engineering-frontend-developer.md",
+    "engineering/engineering-rapid-prototyper.md",
+    "marketing/marketing-growth-hacker.md",
+    "testing/testing-reality-checker.md"
+  ],
+  "files": [
+    "分工说明.md"
+  ]
+}

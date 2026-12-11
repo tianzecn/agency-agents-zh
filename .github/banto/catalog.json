@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "directories": {
+    "academic": [
+      "lifestyle"
+    ],
+    "company": [
+      "business"
+    ],
+    "design": [
+      "content"
+    ],
+    "engineering": [
+      "development"
+    ],
+    "finance": [
+      "finance"
+    ],
+    "game-development": [
+      "development"
+    ],
+    "gis": [
+      "development"
+    ],
+    "healthcare": [
+      "lifestyle"
+    ],
+    "hr": [
+      "operations"
+    ],
+    "legal": [
+      "business"
+    ],
+    "marketing": [
+      "content"
+    ],
+    "paid-media": [
+      "content"
+    ],
+    "product": [
+      "business",
+      "development"
+    ],
+    "project-management": [
+      "operations"
+    ],
+    "research": [
+      "business"
+    ],
+    "sales": [
+      "business"
+    ],
+    "security": [
+      "development"
+    ],
+    "spatial-computing": [
+      "development"
+    ],
+    "specialized": [
+      "operations"
+    ],
+    "supply-chain": [
+      "operations"
+    ],
+    "support": [
+      "operations"
+    ],
+    "testing": [
+      "development"
+    ]
+  },
+  "files": {
+    "marketing/marketing-ecommerce-operator.md": {
+      "categories": [
+        "content",
+        "operations"
+      ]
+    },
+    "specialized/accounts-payable-agent.md": {
+      "categories": [
+        "finance"
+      ]
+    },
+    "specialized/agentic-identity-trust.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/agents-orchestrator.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/authenticity-appraiser.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/business-strategist.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/customer-success-manager.md": {
+      "categories": [
+        "business",
+        "operations"
+      ]
+    },
+    "specialized/data-privacy-officer.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/esg-sustainability-officer.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/gaokao-college-advisor.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/government-digital-presales-consultant.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/grant-writer.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/healthcare-aging-parent-care-companion.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/healthcare-marketing-compliance.md": {
+      "categories": [
+        "content"
+      ]
+    },
+    "specialized/identity-graph-operator.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/language-translator.md": {
+      "categories": [
+        "content"
+      ]
+    },
+    "specialized/legal-billing-time-tracking.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/legal-client-intake.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/legal-document-review.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/loan-officer-assistant.md": {
+      "categories": [
+        "finance"
+      ]
+    },
+    "specialized/lsp-index-engineer.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/ma-integration-manager.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/medical-billing-coding-specialist.md": {
+      "categories": [
+        "finance"
+      ]
+    },
+    "specialized/personal-growth-mentor.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/prompt-engineer.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/real-estate-buyer-seller.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/resume-tailor.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/specialized-ai-policy-writer.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/specialized-codebase-archaeologist.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/specialized-cultural-intelligence-strategist.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/specialized-developer-advocate.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/specialized-document-generator.md": {
+      "categories": [
+        "content"
+      ]
+    },
+    "specialized/specialized-fedramp-rmf-compliance.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/specialized-focus-music-architect.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/specialized-french-consulting-market.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/specialized-korean-business-navigator.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/specialized-mcp-builder.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/specialized-model-qa.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/specialized-pricing-analyst.md": {
+      "categories": [
+        "business",
+        "finance"
+      ]
+    },
+    "specialized/specialized-pricing-optimizer.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/specialized-risk-assessor.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/specialized-salesforce-architect.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "specialized/specialized-strategy-duel-agent.md": {
+      "categories": [
+        "business"
+      ]
+    },
+    "specialized/study-abroad-advisor.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/technical-translator-agent.md": {
+      "categories": [
+        "content"
+      ]
+    },
+    "specialized/travel-planner.md": {
+      "categories": [
+        "lifestyle"
+      ]
+    },
+    "specialized/zk-steward.md": {
+      "categories": [
+        "development"
+      ]
+    },
+    "support/support-finance-tracker.md": {
+      "categories": [
+        "finance"
+      ]
+    },
+    "support/support-legal-compliance-checker.md": {
+      "categories": [
+        "business"
+      ]
+    }
+  },
+  "exclude": {
+    "engineering/engineering-wechat-mini-program-developer.md": "Banto 官方伙伴 wechat-miniprogram-dev 已收录同一角色",
+    "marketing/marketing-wechat-official-account.md": "Banto 官方伙伴 wechat-official-account 已收录同一角色",
+    "testing/testing-accessibility-auditor.md": "Banto 官方伙伴 accessibility-auditor 已收录同一角色",
+    "testing/testing-test-automation-engineer.md": "Banto 官方伙伴 test-automation 已收录同一角色"
+  }
+}

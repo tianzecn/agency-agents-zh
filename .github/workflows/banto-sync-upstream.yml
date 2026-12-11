@@ -1,0 +1,80 @@
+# Merges jnMetaCode/agency-agents-zh into this fork every day. A clean merge on
+# which .github/banto/check.mjs passes goes straight to main; otherwise the
+# merge (or upstream's main, on a conflict) is pushed to sync/upstream and a pull
+# request asks for a hand merge. The Actions token may not push changes to
+# .github/workflows, so an upstream change there fails this run; merge those with
+# "Sync fork" on GitHub.
+name: Banto upstream sync
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: banto-sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      UPSTREAM: https://github.com/jnMetaCode/agency-agents-zh.git
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Merge upstream
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags "$UPSTREAM" main
+          upstream=$(git rev-parse FETCH_HEAD)
+          if git merge-base --is-ancestor "$upstream" HEAD; then
+            echo "main already contains jnMetaCode/agency-agents-zh@$upstream"
+            exit 0
+          fi
+          log="$RUNNER_TEMP/banto-check.log"
+          if git merge --no-edit -m "Merge jnMetaCode/agency-agents-zh@${upstream:0:7}" "$upstream"; then
+            if node .github/banto/check.mjs > "$log" 2>&1; then
+              cat "$log"
+              if git push origin HEAD:main; then
+                echo "Merged jnMetaCode/agency-agents-zh@$upstream into main"
+                exit 0
+              fi
+              reason='GitHub refused to push the merge to main, most likely because upstream changed .github/workflows.'
+            else
+              cat "$log"
+              reason='The merge is clean, but .github/banto/check.mjs fails on it. See the run log for the errors.'
+            fi
+            proposal=HEAD
+          else
+            git merge --abort
+            reason='Upstream changes conflict with this fork.'
+            proposal="$upstream"
+          fi
+          if ! git push --force origin "$proposal:refs/heads/sync/upstream"; then
+            echo "::error::$reason Pushing sync/upstream was refused too; merge upstream with Sync fork on GitHub."
+            exit 1
+          fi
+          body="$reason
+
+          Upstream: jnMetaCode/agency-agents-zh@$upstream
+          Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          open=$(gh pr list --head sync/upstream --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh pr comment "$open" --body "$body"
+          else
+            gh pr create --base main --head sync/upstream --title "Merge jnMetaCode/agency-agents-zh" --body "$body"
+          fi
+          echo "::warning::$reason A pull request from sync/upstream waits for a hand merge."

@@ -1,0 +1,22 @@
+{
+  "name": "小红书种草推广团",
+  "summary": "从策略、品牌把关、写笔记到投放复盘，五位伙伴两周内完成一次小红书种草推广。",
+  "en": {
+    "name": "Xiaohongshu Launch Team",
+    "summary": "Five buddies take a Xiaohongshu seeding campaign from strategy, brand checks and notes to ad reports and a retrospective in two weeks."
+  },
+  "categories": [
+    "content"
+  ],
+  "group": "小红书种草推广团",
+  "members": [
+    "marketing/marketing-xiaohongshu-operator.md",
+    "design/design-brand-guardian.md",
+    "marketing/marketing-content-creator.md",
+    "support/support-analytics-reporter.md",
+    "marketing/marketing-growth-hacker.md"
+  ],
+  "files": [
+    "分工说明.md"
+  ]
+}

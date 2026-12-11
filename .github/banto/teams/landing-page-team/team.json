@@ -1,0 +1,22 @@
+{
+  "name": "落地页冲刺团",
+  "summary": "文案、UI 设计、前端开发与增长优化四位伙伴配合，一天内做出一个高转化落地页。",
+  "en": {
+    "name": "Landing Page Sprint Team",
+    "summary": "A copywriter, a UI designer, a frontend developer and a growth hacker work together to ship a high-converting landing page in a day."
+  },
+  "categories": [
+    "content",
+    "development"
+  ],
+  "group": "落地页冲刺团",
+  "members": [
+    "marketing/marketing-content-creator.md",
+    "design/design-ui-designer.md",
+    "engineering/engineering-frontend-developer.md",
+    "marketing/marketing-growth-hacker.md"
+  ],
+  "files": [
+    "分工说明.md"
+  ]
+}

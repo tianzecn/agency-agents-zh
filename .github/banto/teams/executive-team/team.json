@@ -1,0 +1,24 @@
+{
+  "name": "公司高管团",
+  "summary": "CEO 牵头，CTO、CFO、CMO、COO、CPO 与幕僚长各管一摊，一起做战略、预算与年度规划。",
+  "en": {
+    "name": "Executive Team",
+    "summary": "The CEO leads while the CTO, CFO, CMO, COO, CPO and chief of staff each own their area, working together on strategy, budgets and annual plans."
+  },
+  "categories": [
+    "business"
+  ],
+  "group": "公司高管团",
+  "members": [
+    "company/chief-executive-officer.md",
+    "company/chief-of-staff.md",
+    "company/chief-technology-officer.md",
+    "company/chief-financial-officer.md",
+    "company/chief-marketing-officer.md",
+    "company/chief-operating-officer.md",
+    "company/chief-product-officer.md"
+  ],
+  "files": [
+    "分工说明.md"
+  ]
+}
