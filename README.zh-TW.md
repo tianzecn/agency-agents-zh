@@ -110,6 +110,43 @@
 </tr>
 </table>
 
+<table>
+<tr>
+<td width="25%" align="center" valign="middle">
+  <a href="https://a6api.ai/?auth=register&amp;aff=MSfe">
+    <img src="assets/sponsor-a6api.jpg" alt="A6 Token 交易所" width="100%">
+  </a>
+</td>
+<td width="75%" valign="middle">
+
+感謝 [A6 Token 交易所](https://a6api.ai/?auth=register&aff=MSfe) 贊助本專案！A6 是 AI Token 交易平臺，主打「Token 界的拼多多」。
+
+🛒 **萬家競價，一站比價**。GPT 倍率低至 0.01，一個 API Key 即可呼叫全網模型，智慧路由自動挑選又快又省的管道。<br>
+🛡️ **保真管道，假一賠十**。平臺嚴查模型摻水、假冒和 Token 虛標。<br>
+🎁 **每天免費 1000 萬 Token**，額度每日自動更新。每邀請 1 位好友註冊，再送 1000 萬 Token，邀請獎勵永不過期！
+
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="25%" align="center" valign="middle">
+  <a href="https://modelflare.dev/sign-up?utm_source=github&amp;utm_campaign=agency-agents-zh">
+    <img src="assets/sponsor-modelflare.png" alt="Modelflare" width="100%">
+  </a>
+</td>
+<td width="75%" valign="middle">
+
+感謝 [Modelflare](https://modelflare.dev/sign-up?utm_source=github&utm_campaign=agency-agents-zh) 贊助本專案！Modelflare 由美國 Havenbyte LLC 營運，主打滿血穩定不摻水，可低成本使用 GPT、Claude、Gemini、Grok 及圖片、影片等 200+ 模型。指定 OpenAI 分組提供 65% / 75% / 85% 每日快取命中率保障；支援 24 小時無理由退款。
+
+🎁 **透過[專屬連結](https://modelflare.dev/sign-up?utm_source=github&utm_campaign=agency-agents-zh)註冊即贈 US\$0.25。** 單筆儲值 US\$20 可解鎖 GPT 0.015 倍特惠分組，單筆儲值 US\$50 可解鎖 Claude 0.1 倍特惠分組。
+
+支援全球（含中國大陸）正規商務合作及企業諮詢。
+
+</td>
+</tr>
+</table>
 
 ---
 
